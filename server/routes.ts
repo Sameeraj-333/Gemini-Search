@@ -102,6 +102,32 @@ interface GroundingMetadata {
 }
 
 export function registerRoutes(app: Express): Server {
+  // Greetings endpoint - returns a friendly greeting
+  app.get("/api/greetings", async (req, res) => {
+    try {
+      const name = req.query.name as string || "there";
+      const greetings = [
+        `Hello ${name}! Welcome to Gemini Search.`,
+        `Hi ${name}! Ready to explore?`,
+        `Greetings ${name}! What would you like to know today?`,
+        `Hey ${name}! Let's find some answers together.`,
+        `Welcome ${name}! Ask me anything.`
+      ];
+      
+      const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+      
+      res.json({
+        message: randomGreeting,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Greetings error:", error);
+      res.status(500).json({
+        message: error.message || "An error occurred while generating greeting"
+      });
+    }
+  });
+
   // Search endpoint - creates a new chat session
   app.get("/api/search", async (req, res) => {
     try {

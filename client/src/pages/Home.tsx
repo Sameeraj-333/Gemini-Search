@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Search } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -7,6 +7,34 @@ import { Logo } from '@/components/Logo';
 export function Home() {
   const [query, setQuery] = useState('');
   const [, setLocation] = useLocation();
+  const [greeting, setGreeting] = useState<string>('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchGreeting = async () => {
+      try {
+        const response = await fetch('/api/greetings');
+        if (!response.ok) {
+          throw new Error('Failed to fetch greeting');
+        }
+        const data = await response.json();
+        if (isMounted && data?.message) {
+          setGreeting(data.message);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setGreeting('Hello there! Ready to explore?');
+        }
+      }
+    };
+
+    fetchGreeting();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,6 +49,7 @@ export function Home() {
       <div className="w-full max-w-3xl px-4 animate-fade-in">
         <div className="flex flex-col items-center mb-8">
           <Logo className="mb-6" />
+          <span className="text-sm text-gray-500 dark:text-gray-400 mb-2">{greeting || 'Hello there!'}</span>
           <h1 className="text-2xl lg:text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-200">
             What do you want to know?
           </h1>
