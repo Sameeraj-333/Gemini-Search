@@ -1,92 +1,77 @@
-# Gemini Search
+# Periodic Table SPA
 
-A Perplexity-style search engine powered by Google's Gemini 2.0 Flash model with grounding through Google Search. Get AI-powered answers to your questions with real-time web sources and citations.
-
-Created by [@ammaar](https://x.com/ammaar)
-
-![Kapture 2025-01-04 at 14 35 14](https://github.com/user-attachments/assets/2302898e-03ae-40a6-a16c-301d6b91c5af)
-
-
-## Features
-
-- 🔍 Real-time web search integration
-- 🤖 Powered by Google's latest Gemini 2.0 Flash model
-- 📚 Source citations and references for answers
-- 💬 Follow-up questions in the same chat session
-- 🎨 Clean, modern UI inspired by Perplexity
-- ⚡ Fast response times
+Interactive periodic table application built with React 18, TypeScript, and Tailwind CSS.
 
 ## Tech Stack
 
-- Frontend: React + Vite + TypeScript + Tailwind CSS
-- Backend: Express.js + TypeScript
-- AI: Google Gemini 2.0 Flash API
-- Search: Google Search API integration
-
-## Setup
-
-### Prerequisites
-
-- Node.js (v18 or higher recommended)
-- npm or yarn
-- A Google API key with access to Gemini API
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/ammaarreshi/Gemini-Search.git
-   cd Gemini-Search
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file in the root directory:
-
-   ```
-   GOOGLE_API_KEY=your_api_key_here
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open your browser and navigate to:
-   ```
-   http://localhost:3000
-   ```
-
-## Environment Variables
-
-- `GOOGLE_API_KEY`: Your Google API key with access to Gemini API
-- `NODE_ENV`: Set to "development" by default, use "production" for production builds
+- **Frontend**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
 
 ## Development
 
-- `npm run dev`: Start the development server
-- `npm run build`: Build for production
-- `npm run start`: Run the production server
-- `npm run check`: Run TypeScript type checking
+### Prerequisites
 
-## Security Notes
+- Node.js 18+ 
+- npm or yarn
 
-- Never commit your `.env` file or expose your API keys
-- The `.gitignore` file is configured to exclude sensitive files
-- If you fork this repository, make sure to use your own API keys
+### Getting Started
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Start the development server:
+```bash
+npm run dev
+```
+
+3. Open your browser and navigate to `http://localhost:5173`
+
+### Available Scripts
+
+- `npm run dev` - Start the development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview the production build
+- `npm run check` - Run TypeScript type checking
+
+## Project Structure
+
+```
+├── public/          # Static assets
+├── src/
+│   ├── components/  # Reusable UI components
+│   ├── lib/        # Utility functions
+│   ├── App.tsx     # Main application component
+│   ├── main.tsx    # Application entry point
+│   └── index.css   # Global styles
+├── index.html      # HTML template
+├── package.json    # Dependencies and scripts
+├── tailwind.config.ts # Tailwind configuration
+├── tsconfig.json   # TypeScript configuration
+└── vite.config.ts  # Vite configuration
+```
+
+## Features
+
+- 🎨 Modern, responsive design with dark/light theme support
+- ⚛️ Built with React 18 and latest hooks
+- 🎯 TypeScript for type safety
+- 🎭 Smooth animations with Framer Motion
+- 🧩 Component-based architecture with shadcn/ui
+- 📱 Mobile-first responsive design
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a pull request
 
 ## License
 
-MIT License - feel free to use this code for your own projects!
-
-## Acknowledgments
-
-- Inspired by [Perplexity](https://www.perplexity.ai/)
-- Built with [Google's Gemini API](https://ai.google.dev/)
-- UI components from [shadcn/ui](https://ui.shadcn.com/)
+MIT License - see LICENSE file for details.
