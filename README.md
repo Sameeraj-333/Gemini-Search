@@ -74,6 +74,60 @@ Created by [@ammaar](https://x.com/ammaar)
 - `npm run build`: Build for production
 - `npm run start`: Run the production server
 - `npm run check`: Run TypeScript type checking
+- `npm test`: Run unit tests with vitest
+- `npm run test:watch`: Run tests in watch mode
+- `npm run test:ui`: Run tests with UI interface
+
+## Data Layer
+
+This project includes a comprehensive periodic elements data layer:
+
+### Structure
+
+- **Types**: `client/src/types/element.ts` - TypeScript definitions for all element properties, categories, states, and reactivity levels
+- **Dataset**: `client/src/data/elements.ts` - All 118 periodic table elements with complete metadata
+- **Filters**: `client/src/lib/filters.ts` - Utilities for filtering, searching, and sorting elements
+- **Hook**: `client/src/hooks/useElementFilters.ts` - React hook for managing filter state with debounced search
+
+### Data Source
+
+Element data sourced from [Periodic-Table-JSON](https://github.com/Bowserinator/Periodic-Table-JSON) repository.
+
+### Dataset Properties
+
+Each element includes:
+- Atomic properties: number, symbol, name, mass, electron configuration
+- Physical properties: density (g/cm³), melting/boiling points (K), standard state
+- Chemical properties: electronegativity, ionization energy, reactivity level, block, group, period
+- Categorization: element category with color-coded metadata
+- Discovery information: discoverer, sources
+
+### Updating the Dataset
+
+To regenerate the element data from source:
+
+```bash
+node scripts/generate-elements.mjs
+```
+
+This will fetch the latest data and regenerate `client/src/data/elements.ts` with properly typed TypeScript exports.
+
+### Usage Example
+
+```typescript
+import { useElementFilters } from '@/hooks/useElementFilters';
+
+function ElementBrowser() {
+  const {
+    filteredElements,
+    facetCounts,
+    toggleCategory,
+    setSearchQuery,
+  } = useElementFilters();
+
+  // Use filteredElements in your component
+}
+```
 
 ## Security Notes
 
